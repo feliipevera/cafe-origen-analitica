@@ -55,6 +55,61 @@ function ventasPorCiudad(ventas, ciudad) {
   return total;
 }
 
+function totalVendidoM(ventas) {
+  return ventas.map(valorVenta).reduce((suma, valor) => suma + valor, 0);
+}
+
+function unidadesVendidasM(ventas) {
+  return ventas.map((v) => v.cantidad).reduce((suma, c) => suma + c, 0);
+}
+
+function ventasPorCiudadM(ventas, ciudad) {
+  const buscada = ciudad.trim().toLowerCase();
+  return ventas
+    .filter((v) => v.ciudad.trim().toLowerCase() === buscada)
+    .map(valorVenta)
+    .reduce((suma, valor) => suma + valor, 0);
+}
+
+function totalPorCiudad(ventas) {
+  return ventas.reduce((grupos, v) => {
+    const limpia = v.ciudad.trim().toLowerCase();
+    const clave = limpia.charAt(0).toUpperCase() + limpia.slice(1);
+    grupos[clave] = (grupos[clave] || 0) + valorVenta(v);
+    return grupos;
+  }, {});
+}
+
+function unidadesPorProducto(ventas) {
+  return ventas.reduce((grupos, v) => {
+    grupos[v.producto] = (grupos[v.producto] || 0) + v.cantidad;
+    return grupos;
+  }, {});
+}
+
+function topProductosPorValor(ventas, k) {
+  const valores = ventas.reduce((grupos, v) => {
+    grupos[v.producto] = (grupos[v.producto] || 0) + valorVenta(v);
+    return grupos;
+  }, {});
+  const lista = [...Object.entries(valores)];
+  return lista
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, k)
+    .map(([producto, valor]) => ({ producto, valor }));
+}
+
+function ventasDelDia(ventas, fecha) {
+  const delDia = ventas.filter((v) => v.fecha === fecha);
+  return {
+    fecha: fecha,
+    ventas: delDia.length,
+    unidades: unidadesVendidas(delDia),
+    total: totalVendido(delDia),
+    ticket: ticketPromedio(delDia),
+  };
+}
+
 module.exports = {
   valorVenta,
   totalVendido,
@@ -62,4 +117,12 @@ module.exports = {
   ventaMayor,
   ticketPromedio,
   ventasPorCiudad,
+  totalVendidoM,
+  unidadesVendidasM,
+  ventasPorCiudadM,
+  totalPorCiudad,
+  unidadesPorProducto,
+  topProductosPorValor,
+  ventasDelDia,
 };
+

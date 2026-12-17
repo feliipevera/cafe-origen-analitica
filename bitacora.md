@@ -95,7 +95,7 @@ ventasPorCiudad:
 | 11 | 95000 | 907000 |
 | 12 | 78000 | 985000 |
 
-Resultado a mano: 985000. El programa tambien da 985000. Coinciden.
+Resultado a mano: 985000. El programa tambien da 985000. Coinciden
 
 ### Traza 2: ventasPorCiudad(ventas, "Medellin")
 
@@ -115,4 +115,20 @@ Resultado a mano: 985000. El programa tambien da 985000. Coinciden.
 | 11 | medellin | si | 356000 |
 | 12 | bogota | no | 356000 |
 
-Resultado a mano: 356000. El programa tambien da 356000. Coinciden.
+Resultado a mano: 356000. El programa tambien da 356000. Coinciden
+
+
+## Reto 3: Del ciclo al metodo
+
+| Funcion | Que recorro | Que filtro | Que transformo | Que acumulo | Como agrupo |
+|
+| totalVendidoM | todas las ventas | nada | cada venta a su valor (map) | suma de valores (reduce) | no agrupo |
+| unidadesVendidasM | todas las ventas | nada | cada venta a su cantidad (map) | suma de cantidades (reduce) | no agrupo |
+| ventasPorCiudadM | todas las ventas | las de la ciudad buscada (filter) | cada venta a su valor (map) | suma de valores (reduce) | no agrupo |
+| totalPorCiudad | todas las ventas | nada | ciudad limpiada y valor | total de cada ciudad | por ciudad, con objeto diccionario |
+| unidadesPorProducto | todas las ventas | nada | nada | unidades de cada producto | por producto, con objeto diccionario |
+| topProductosPorValor | todas las ventas | nada (slice toma los k primeros) | pares producto-valor a objetos | valor de cada producto | por producto, luego ordeno de mayor a menor |
+
+### Decisiones
+- Ordeno una copia con [...] para no cambiar el arreglo ventas
+- Con verificar.js comprobe que ciclo y metodo dan lo mismo: todo OK
