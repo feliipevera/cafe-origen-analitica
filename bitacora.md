@@ -3,7 +3,7 @@
 | Propiedad | Tipo | Significado |
 
 * id | number | Identificador único de la venta 
-* fecha | string | Fecha de la venta (es texto, no objeto esta entre"") 
+* fecha | string | Fecha de la venta es texto no objeto esta entre ""
 * cliente | string | Código del cliente (C01, C02...). Un mismo cliente puede aparecer en varias ventas 
 * producto | string | Nombre del producto vendido 
 * ciudad | string | Ciudad donde se hizo la venta 
@@ -12,14 +12,107 @@
 
 # Casos borde detectados 3 problemas de calidad
 
-1. **Ciudad con mayúsculas inconsistentes** (id 5: "medellín" vs "Medellín").
-   Si agrupo por ciudad, se contaría como dos ciudades distintas.
-   **Decisión:** normalizar la ciudad (primera letra en mayúscula) antes de agrupar.
+1. Ciudad con mayúsculas inconsistentes =id 5: "medellín" vs "Medellín"
+   Si agrupo por ciudad, se contaría como dos ciudades distintas
+   Decisión: normalizar la ciudad primera letra en mayúscula antes de agrupar
 
-2. **Cantidad igual a 0** (id 8).
-   Una venta de 0 unidades no genera ingreso y podría distorsionar promedios y conteos.
-   **Decisión:** excluir los registros con cantidad 0 de los cálculos de ventas.
+2. Cantidad igual a 0 =id 8
+   Una venta de 0 unidades no genera ingreso y podría distorsionar promedios y conteos
+   Decisión: excluir los registros con cantidad 0 de los cálculos de ventas
 
-3. **Clientes repetidos** (C01 aparece 3 veces; C02 y C03, 2 veces).
-   Contar registros no es lo mismo que contar clientes.
-   **Decisión:** para "número de clientes" contaré códigos únicos, no filas.
+3. Clientes repetidos =C01 aparece 3 veces; C02 y C03, 2 veces
+   Contar registros no es lo mismo que contar clientes
+   Decisión: para - número de clientes: contaré códigos únicos no filas
+
+
+## Reto 2: Los numeros del dia
+
+### Plan en pseudocodigo
+
+valorVenta: devuelve cantidad * precio
+
+totalVendido:
+- recorro todas las ventas
+- sin condicion
+- acumulo el valorVenta de cada una
+- inicio en 0
+
+unidadesVendidas:
+- recorro todas las ventas
+- sin condicion
+- acumulo la cantidad de cada una
+- inicio en 0
+
+ventaMayor:
+- recorro todas las ventas
+- si es la primera o su valor es mayor que el de la mayor guardada, la guardo
+- guardo el registro completo
+- inicio en null (todavia no hay ninguna)
+
+ticketPromedio:
+- recorro todas las ventas
+- solo cuento las que tienen cantidad mayor que 0
+- acumulo el valor y cuento cuantas son validas
+- inicio en 0 y 0, al final divido total entre validas
+
+ventasPorCiudad:
+- recorro todas las ventas
+- si la ciudad de la venta (sin espacios y en minuscula) es igual a la ciudad buscada (igual limpiada)
+- acumulo el valorVenta
+- inicio en 0
+
+
+### Que devuelve cada funcion con arreglo vacio
+
+| Funcion | Devuelve | Por que |
+|
+| totalVendido([]) | 0 | no se sumo nada |
+| unidadesVendidas([]) | 0 | no se sumo nada |
+| ventaMayor([]) | null | no hay ningun registro para devolver |
+| ticketPromedio([]) | 0 | si no hay ventas validas no se puede dividir, asi evito NaN |
+| ventasPorCiudad([], "Medellin") | 0 | no hay ventas en esa ciudad |
+
+### Decisiones de casos borde
+
+- La venta id 8 (cantidad 0) no cuenta como venta valida en el ticket promedio, pero suma 0 en el total.
+- La ciudad "medellin" se compara limpiada con trim y toLowerCase, asi cuenta como Medellin.
+
+### Traza 1: totalVendido con la muestra completa
+
+| id | valorVenta | total acumulado |
+|---|---|---|
+| inicio | | 0 |
+| 1 | 84000 | 84000 |
+| 2 | 26000 | 110000 |
+| 3 | 95000 | 205000 |
+| 4 | 42000 | 247000 |
+| 5 | 135000 | 382000 |
+| 6 | 52000 | 434000 |
+| 7 | 120000 | 554000 |
+| 8 | 0 | 554000 |
+| 9 | 90000 | 644000 |
+| 10 | 168000 | 812000 |
+| 11 | 95000 | 907000 |
+| 12 | 78000 | 985000 |
+
+Resultado a mano: 985000. El programa tambien da 985000. Coinciden.
+
+### Traza 2: ventasPorCiudad(ventas, "Medellin")
+
+| id | ciudad limpiada | coincide | total acumulado |
+|---|---|---|---|
+| inicio | | | 0 |
+| 1 | medellin | si | 84000 |
+| 2 | bogota | no | 84000 |
+| 3 | cali | no | 84000 |
+| 4 | medellin | si | 126000 |
+| 5 | medellin | si | 261000 |
+| 6 | bogota | no | 261000 |
+| 7 | bogota | no | 261000 |
+| 8 | cali | no | 261000 |
+| 9 | cali | no | 261000 |
+| 10 | pereira | no | 261000 |
+| 11 | medellin | si | 356000 |
+| 12 | bogota | no | 356000 |
+
+Resultado a mano: 356000. El programa tambien da 356000. Coinciden.
