@@ -277,3 +277,11 @@ Dejo totalCiudadUnaPasada en el motor
 - Recursos: no crea arreglos y gasta memoria constante O(1) mientras la cadena crea 3 arreglos de hasta n elementos y el servidor tiene memoria limitada
 - Legibilidad: la cadena se lee un poco mejor pero el ciclo tambien es corto y facil de entender
 - Como el tiempo es O(n) en las dos gana la que usa menos memoria
+
+
+## Reto 8: Informe de rendimiento v0.2
+
+### Revision del companero
+- Companero: cristian 
+- Observacion: 
+- Mi respuesta: 
