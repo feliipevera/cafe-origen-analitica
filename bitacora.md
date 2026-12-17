@@ -373,3 +373,54 @@ Con 100000 ventas Set y Map tardan menos de un segundo
 | primerClienteUnico | O(n) | O(n) | dos recorridos seguidos que dan 2n y se simplifica a n y el Map guarda hasta n clientes |
 
 
+## Reto 11: La mejor racha y el presupuesto exacto
+
+### Mejor semana de septiembre
+- Empieza el dia 24 y termina el dia 30 con un total de 3670 (miles de pesos)
+- Fuerza bruta y ventana deslizante dieron el mismo resultado con septiembre y con 100000 dias al azar
+
+### Las tres primeras posiciones de la ventana
+
+| Ventana | Dias | Calculo | Total |
+|
+| 1 | 1 a 7 | 320 + 410 + 280 + 390 + 510 + 620 + 700 | 3230 |
+| 2 | 2 a 8 | 3230 - 320 (sale) + 300 (entra) | 3210 |
+| 3 | 3 a 9 | 3210 - 410 (sale) + 290 (entra) | 3090 |
+
+### Comparacion de tiempos en ms con 100000 dias
+
+| k | bruta | ventana |
+|
+| 7 | (tu tiempo) | (tu tiempo) |
+| 1000 | (tu tiempo) | (tu tiempo) |
+
+La bruta crece con k porque suma k dias en cada ventana y la ventana casi no cambia
+
+### Traza de parMasCercano con presupuesto 100000
+Precios ordenados: 18000 26000 35000 42000 45000 79000 95000 120000
+
+| izq | der | suma | que hago |
+|
+| 18000 | 120000 | 138000 | se pasa asi que bajo der porque 120000 no sirve con nadie mas |
+| 18000 | 95000 | 113000 | se pasa asi que bajo der |
+| 18000 | 79000 | 97000 | cabe y es la mejor hasta ahora asi que la guardo y subo izq para buscar una suma mayor |
+| 26000 | 79000 | 105000 | se pasa asi que bajo der |
+| 26000 | 45000 | 71000 | cabe pero no mejora asi que subo izq |
+| 35000 | 45000 | 80000 | cabe pero no mejora asi que subo izq |
+| 42000 | 45000 | 87000 | cabe pero no mejora asi que subo izq |
+| 45000 | 45000 | | los punteros se juntan y termina |
+
+Resultado: Filtros de papel x100 y Origen Huila 1 kg con 97000
+
+### Otras pruebas
+- 140000 da Origen Sierra 500 g y Prensa francesa con 140000 exactos
+- 40000 da null porque los dos productos mas baratos suman 44000
+- k mayor que los dias da null
+
+### Complejidad
+
+| Funcion | Tiempo | Espacio | Justificacion |
+|
+| mejorSemanaBruta | O(n por k) | O(1) | un ciclo de ventanas y dentro otro que suma k dias |
+| mejorSemana | O(n) | O(1) | un ciclo que suma k dias una vez y otro que recorre el resto sumando uno y restando otro por paso |
+| parMasCercano | O(n log n) | O(n) | ordenar cuesta O(n log n) y los punteros recorren el arreglo una sola vez en O(n) y como n log n es mayor domina el ordenamiento y la copia del catalogo usa O(n) de espacio |
