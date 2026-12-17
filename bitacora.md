@@ -225,3 +225,55 @@ El reporte compara cada venta con todas las demas ventas para encontrar clientes
 Si se tienen el doble de ventas el trabajo se multiplica por cuatro y si se tienen mil veces mas el trabajo se multiplica por un millon
 Por eso con pocas ventas funciona rapido y con el historial anual tarda minutos
 Se puede arreglar para que revise cada venta una sola vez
+
+
+## Reto 7: Tiempo memoria y cadenas de metodos
+
+### Comparacion de las dos versiones
+
+| Version | Recorridos completos | Arreglos nuevos | Tiempo | Espacio |
+|
+| totalCiudadCadena | 4 (map filter map reduce) | 3 (map filter map) | O(n) | O(n) |
+| totalCiudadUnaPasada | 1 | 0 | O(n) | O(1) |
+
+Con 10000 ventas ambas dieron el mismo valor
+
+### Por que ambas son O(n) en tiempo
+La cadena hace 4n operaciones y la otra hace n
+En Big O se eliminan las constantes porque al crecer n lo que importa es la forma del crecimiento y no el numero que multiplica
+Por eso O(4n) se simplifica a O(n)
+Si n se multiplica por 10 el trabajo de las dos se multiplica por 10
+
+### Complejidad espacial del motor
+
+| Funcion | Espacio | Por que |
+
+| valorVenta | O(1) | solo devuelve un numero |
+| totalVendido | O(1) | una variable acumuladora |
+| unidadesVendidas | O(1) | una variable acumuladora |
+| ventaMayor | O(1) | guarda una sola referencia |
+| ticketPromedio | O(1) | dos variables |
+| ventasPorCiudad | O(1) | una variable acumuladora |
+| totalVendidoM | O(n) | map crea un arreglo de n valores |
+| unidadesVendidasM | O(n) | map crea un arreglo de n valores |
+| ventasPorCiudadM | O(n) | filter y map crean arreglos |
+| totalPorCiudad | O(k) | un objeto con una clave por ciudad distinta |
+| unidadesPorProducto | O(k) | un objeto con una clave por producto distinto |
+| topProductosPorValor | O(k) | objeto y copia de la lista con un elemento por producto distinto |
+| ventasDelDia | O(n) | filter crea un arreglo que en el peor caso tiene todas las ventas |
+| clientesRecurrentes | O(n) | el arreglo recurrentes puede crecer con los clientes distintos |
+| totalCiudadCadena | O(n) | crea 3 arreglos |
+| totalCiudadUnaPasada | O(1) | no crea arreglos |
+| totalVendidoC ventaMayorC primeraVenta | O(1) | solo variables |
+| totalPorCiudadC | O(k) | un objeto con una clave por ciudad distinta |
+
+k es la cantidad de grupos distintos (ciudades o productos)
+En totalPorCiudad k es 4 ciudades aunque n crezca asi que en la practica casi no crece
+En topProductosPorValor k son 5 productos
+En el peor caso si cada venta tuviera un grupo distinto k seria n
+
+### Decision
+Dejo totalCiudadUnaPasada en el motor
+- Recursos: no crea arreglos y gasta memoria constante O(1) mientras la cadena crea 3 arreglos de hasta n elementos y el servidor tiene memoria limitada
+- Legibilidad: la cadena se lee un poco mejor pero el ciclo tambien es corto y facil de entender
+- Como el tiempo es O(n) en las dos gana la que usa menos memoria
