@@ -132,3 +132,22 @@ Resultado a mano: 356000. El programa tambien da 356000. Coinciden
 ### Decisiones
 - Ordeno una copia con [...] para no cambiar el arreglo ventas
 - Con verificar.js comprobe que ciclo y metodo dan lo mismo: todo OK
+
+
+## Reto 4: Depuracion
+
+### Error 1: Bogota aparecia dos veces
+- Sintoma: en ventas por ciudad salian dos grupos de Bogota
+- Entrada que lo produce: ciudad "Bogota" y ciudad "Bogota " (con espacio al final).
+- Hipotesis: el programa usa el texto tal cual como clave y JavaScript los ve como dos textos distintos.
+- Prueba: ejecute totalPorCiudad con dos ventas de prueba, una con espacio y otra sin espacio.
+- Causa: la version preliminar no limpiaba el nombre antes de agrupar.
+- Correccion: mi version usa trim y toLowerCase antes de crear la clave. La prueba da un solo grupo Bogota con 2000, asi que el error ya no existe.
+
+### Error 2: ticket promedio daba NaN
+- Sintoma: al filtrar un dia sin ventas el ticket salia NaN.
+- Entrada que lo produce: arreglo vacio, por ejemplo la fecha 2026-09-07.
+- Hipotesis: se divide el total entre la cantidad de ventas validas y ahi hay 0 / 0.
+- Prueba: console.log(0 / 0) da NaN. Luego ejecute ventasDelDia con 2026-09-07.
+- Causa: la version preliminar dividia sin revisar si habia ventas validas.
+- Correccion: ticketPromedio tiene if (validas === 0) return 0. La prueba muestra ticket 0, asi que el error ya no existe.
