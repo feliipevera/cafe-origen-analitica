@@ -110,6 +110,46 @@ function ventasDelDia(ventas, fecha) {
   };
 }
 
+function totalVendidoC(ventas, contador) {
+  let total = 0;
+  for (const venta of ventas) {
+    contador.operaciones++;
+    total = total + valorVenta(venta);
+  }
+  return total;
+}
+
+function ventaMayorC(ventas, contador) {
+  let mayor = null;
+  for (const venta of ventas) {
+    contador.operaciones++;
+    contador.operaciones++;
+    if (mayor === null || valorVenta(venta) > valorVenta(mayor)) {
+      mayor = venta;
+    }
+  }
+  return mayor;
+}
+
+function totalPorCiudadC(ventas, contador) {
+  const grupos = {};
+  for (const venta of ventas) {
+    contador.operaciones++;
+    const ciudad = venta.ciudad.trim().toLowerCase();
+    contador.operaciones++;
+    if (grupos[ciudad] === undefined) {
+      grupos[ciudad] = 0;
+    }
+    grupos[ciudad] = grupos[ciudad] + valorVenta(venta);
+  }
+  return grupos;
+}
+
+function primeraVenta(ventas, contador) {
+  contador.operaciones++;
+  return ventas[0];
+}
+
 module.exports = {
   valorVenta,
   totalVendido,
@@ -124,5 +164,8 @@ module.exports = {
   unidadesPorProducto,
   topProductosPorValor,
   ventasDelDia,
+  totalVendidoC,
+  ventaMayorC,
+  totalPorCiudadC,
+  primeraVenta,
 };
-

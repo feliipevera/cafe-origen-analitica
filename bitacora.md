@@ -151,3 +151,33 @@ Resultado a mano: 356000. El programa tambien da 356000. Coinciden
 - Prueba: console.log(0 / 0) da NaN. Luego ejecute ventasDelDia con 2026-09-07.
 - Causa: la version preliminar dividia sin revisar si habia ventas validas.
 - Correccion: ticketPromedio tiene if (validas === 0) return 0. La prueba muestra ticket 0, asi que el error ya no existe.
+
+
+## Reto 5: Cuanto cuesta cada reporte
+
+### Prediccion antes de medir
+- totalVendido: si n se multiplica por 10 las operaciones se multiplican por 10
+- ventaMayor: se multiplican por 10
+- totalPorCiudad: se multiplican por 10
+- primeraVenta: no cambian
+
+
+### Resultados
+
+| n | totalVendido | ventaMayor | totalPorCiudad | primeraVenta |
+|
+| 100 | 100 | 200 | 200 | 1 |
+| 1000 | 1000 | 2000 | 2000 | 1 |
+| 10000 | 10000 | 20000 | 20000 | 1 |
+| 100000 | 100000 | 200000 | 200000 | 1 |
+
+### Comparacion con mi prediccion
+Acerte en las cuatro funciones: cada vez que n se multiplico por 10 las tres funciones con ciclo tambien se multiplicaron por 10 y primeraVenta se quedo en 1
+
+### Clasificacion Big O
+- totalVendido es O(n) porque tiene un solo ciclo que visita cada venta una vez y los numeros crecen 10 veces cuando n crece 10 veces
+- ventaMayor es O(n) porque tiene un solo ciclo con una comparacion por venta y da 2n que crece igual de lineal (las constantes no cambian la clasificacion)
+- totalPorCiudad es O(n) porque recorre las ventas una sola vez y buscar una ciudad en el objeto cuesta lo mismo sin importar el tamano
+- primeraVenta es O(1) porque solo mira la posicion 0 y no depende de n
+
+
