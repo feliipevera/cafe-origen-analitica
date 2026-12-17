@@ -181,3 +181,47 @@ Acerte en las cuatro funciones: cada vez que n se multiplico por 10 las tres fun
 - primeraVenta es O(1) porque solo mira la posicion 0 y no depende de n
 
 
+## Reto 6: El reporte que se volvio lento
+
+### Verificacion
+Con los 12 datos del Dia 1 devuelve C01 C02 y C03
+
+### Traza con 5 ventas
+Clientes en orden: C01 C02 C01 C03 C02
+
+| i | j que compara | comparaciones |
+|
+| 0 | 1 2 3 4 | 4 |
+| 1 | 2 3 4 | 3 |
+| 2 | 3 4 | 2 |
+| 3 | 4 | 1 |
+| total | | 10 |
+
+Con n ventas hace n por (n - 1) dividido 2 comparaciones que es casi n al cuadrado dividido 2
+
+### Tiempos medidos
+
+| n | tiempo en ms |
+|
+| 1000 | (tu tiempo) |
+| 2000 | (tu tiempo) |
+| 4000 | (tu tiempo) |
+| 8000 | (tu tiempo) |
+| 16000 | (tu tiempo) |
+
+### Analisis
+Cada vez que n se duplica el tiempo se multiplica aproximadamente por 4 (poner tus numeros de ejemplo) eso es lo que se espera de O(n al cuadrado) porque 2 al cuadrado es 4
+
+### Estimaciones
+- 100000 ventas: (tiempo de 16000) por 39 igual a (tu resultado)
+- 1000000 ventas: (tiempo de 16000) por 3906 igual a (tu resultado convertido a minutos u horas)
+
+### Costo oculto de includes
+includes recorre el arreglo recurrentes hasta encontrar el cliente y ese arreglo puede crecer hasta cerca de n dividido 2 clientes
+Esto suma trabajo extra dentro del ciclo anidado pero incluso en el peor caso el total sigue siendo del orden de n al cuadrado asi que no cambia la clasificacion O(n al cuadrado) pero si hace la funcion mas lenta
+
+### Conclusion para la gerente
+El reporte compara cada venta con todas las demas ventas para encontrar clientes que se repiten
+Si se tienen el doble de ventas el trabajo se multiplica por cuatro y si se tienen mil veces mas el trabajo se multiplica por un millon
+Por eso con pocas ventas funciona rapido y con el historial anual tarda minutos
+Se puede arreglar para que revise cada venta una sola vez
