@@ -283,5 +283,55 @@ Dejo totalCiudadUnaPasada en el motor
 
 ### Revision del companero
 - Companero: cristian 
-- Observacion: 
-- Mi respuesta: 
+-  Observacion: clientesRecurrentes estaba medida con 16000 y las demas con 10000 y no se podian comparar
+- Mi respuesta: la medi tambien con 10000 y ahora toda la columna usa el mismo tamano
+
+
+
+## Reto 9: Clientes recurrentes en tiempo lineal
+
+### Metodo de resolucion
+
+1 Entender
+- Entrada: arreglo de ventas
+- Salida: lista de clientes que compraron mas de una vez sin repetidos
+- Restriccion: con 100000 ventas debe responder en menos de un segundo
+
+2 Ejemplos y casos borde
+- Dia 1 devuelve C01 C02 y C03
+- Arreglo vacio devuelve lista vacia
+- Un cliente con una sola compra no aparece
+- Un cliente con 3 compras aparece una sola vez
+
+3 Fuerza bruta
+- Compara cada venta con todas las siguientes con dos ciclos anidados
+- Complejidad O(n al cuadrado) en tiempo
+
+4 Idea de optimizacion
+- El trabajo repetido es volver a buscar al cliente en todas las ventas
+- Guardar lo que ya vi para consultarlo en tiempo constante con Set y Map
+
+5 Implementacion
+- clientesRecurrentesSet usa un Set de vistos y otro de recurrentes
+- comprasPorCliente usa un Map que cuenta las compras y clientesRecurrentesMap toma los que tienen mas de 1
+
+6 Pruebas
+- Las tres versiones dieron los mismos clientes ordenados con el Dia 1 y con 5000 ventas
+
+### Tabla de tiempos en ms
+┌─────────┬────────┬─────────────┬─────────┬────────┐
+│ (index) │ n      │ original    │ set     │ map    │
+├─────────┼────────┼─────────────┼─────────┼────────┤
+│ 0       │ 1000   │ '3.32'      │ '0.15'  │ '0.08' │
+│ 1       │ 10000  │ '443.10'    │ '1.07'  │ '1.15' │
+│ 2       │ 100000 │ 'no medida' │ '16.50' │ '5.22' │
+└─────────┴────────┴─────────────┴─────────┴────────┘
+
+La original crece cerca de 100 veces al pasar de 1000 a 10000 (cuadratico) y Set y Map crecen cerca de 10 veces (lineal)
+Con 100000 ventas Set y Map tardan menos de un segundo
+
+### Intercambio entre tiempo y memoria
+- Se gana tiempo: de O(n al cuadrado) a O(n)
+- Se paga memoria: los Set y el Map guardan un elemento por cada cliente distinto asi que usan O(n) de espacio en el peor caso
+- La original solo guardaba los recurrentes pero igual era O(n) en el peor caso
+- Vale la pena porque con 100000 ventas pasa de minutos a milisegundos y la memoria extra es pequena
