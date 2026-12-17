@@ -335,3 +335,41 @@ Con 100000 ventas Set y Map tardan menos de un segundo
 - Se paga memoria: los Set y el Map guardan un elemento por cada cliente distinto asi que usan O(n) de espacio en el peor caso
 - La original solo guardaba los recurrentes pero igual era O(n) en el peor caso
 - Vale la pena porque con 100000 ventas pasa de minutos a milisegundos y la memoria extra es pequena
+
+
+## Reto 10: Combos de regalo y frecuencias
+
+### comboRegalo
+- Fuerza bruta: dos ciclos anidados que prueban todos los pares y es O(n al cuadrado) en tiempo y O(1) en espacio
+- Optimizada: un Map guarda los precios ya vistos y para cada producto pregunta si ya aparecio su complemento (valor menos precio) y es O(n) en tiempo y O(n) en espacio
+- Pruebas: 87000 da Huila 500 g y Sierra 500 g / 61000 da Nariño 250 g y Taza de ceramica / 10000 da null
+- Casos borde: sin solucion devuelve null y catalogo vacio devuelve null
+
+### Traza de la version optimizada con 87000
+
+| producto | precio | complemento | esta en el Map | accion |
+|
+| Origen Nariño 250 g | 26000 | 61000 | no | guardo 26000 |
+| Origen Huila 500 g | 42000 | 45000 | no | guardo 42000 |
+| Origen Sierra 500 g | 45000 | 42000 | si | devuelvo Huila 500 g y Sierra 500 g |
+
+### productoEstrellaPorCiudad
+- Cuenta cuantas veces aparece cada producto en las ventas de cada ciudad (cada venta cuenta una vez sin importar la cantidad)
+- Regla de desempate: gana el producto que aparecio primero en las ventas (en Cali hay empate de tres con 1 cada uno y gana Prensa francesa)
+- Arreglo vacio devuelve un objeto vacio
+- El nombre de la ciudad se limpia con trim y toLowerCase para que medellin cuente como Medellin
+
+### primerClienteUnico
+- Primer recorrido cuenta las compras de cada cliente y segundo recorrido busca el primero con una sola compra
+- Con los datos del Dia 1 devuelve C04
+- Si todos los clientes se repiten o el arreglo esta vacio devuelve null
+
+### Complejidad
+
+| Funcion | Tiempo | Espacio | Justificacion |
+|
+| comboRegalo | O(n) | O(n) | un solo recorrido del catalogo y has y set del Map son de tiempo constante y el Map guarda hasta n precios |
+| productoEstrellaPorCiudad | O(n) | O(n) | un recorrido de las ventas para contar y despues un recorrido de los conteos que son como mucho n |
+| primerClienteUnico | O(n) | O(n) | dos recorridos seguidos que dan 2n y se simplifica a n y el Map guarda hasta n clientes |
+
+

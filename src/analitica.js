@@ -214,6 +214,68 @@ function clientesRecurrentesMap(ventas) {
   return recurrentes;
 }
 
+function comboRegaloFuerzaBruta(catalogo, valor) {
+  for (let i = 0; i < catalogo.length; i++) {
+    for (let j = i + 1; j < catalogo.length; j++) {
+      if (catalogo[i].precio + catalogo[j].precio === valor) {
+        return [catalogo[i].nombre, catalogo[j].nombre];
+      }
+    }
+  }
+  return null;
+}
+
+function comboRegalo(catalogo, valor) {
+  const vistos = new Map();
+  for (const producto of catalogo) {
+    const complemento = valor - producto.precio;
+    if (vistos.has(complemento)) {
+      return [vistos.get(complemento), producto.nombre];
+    }
+    vistos.set(producto.precio, producto.nombre);
+  }
+  return null;
+}
+
+function productoEstrellaPorCiudad(ventas) {
+  const porCiudad = new Map();
+  for (const venta of ventas) {
+    const limpia = venta.ciudad.trim().toLowerCase();
+    const ciudad = limpia.charAt(0).toUpperCase() + limpia.slice(1);
+    if (!porCiudad.has(ciudad)) {
+      porCiudad.set(ciudad, new Map());
+    }
+    const conteo = porCiudad.get(ciudad);
+    conteo.set(venta.producto, (conteo.get(venta.producto) || 0) + 1);
+  }
+  const estrellas = {};
+  for (const [ciudad, conteo] of porCiudad) {
+    let mejor = null;
+    let max = 0;
+    for (const [producto, veces] of conteo) {
+      if (veces > max) {
+        max = veces;
+        mejor = producto;
+      }
+    }
+    estrellas[ciudad] = mejor;
+  }
+  return estrellas;
+}
+
+function primerClienteUnico(ventas) {
+  const conteo = new Map();
+  for (const venta of ventas) {
+    conteo.set(venta.cliente, (conteo.get(venta.cliente) || 0) + 1);
+  }
+  for (const venta of ventas) {
+    if (conteo.get(venta.cliente) === 1) {
+      return venta.cliente;
+    }
+  }
+  return null;
+}
+
 module.exports = {
   valorVenta,
   totalVendido,
@@ -238,4 +300,8 @@ module.exports = {
   clientesRecurrentesSet,
   comprasPorCliente,
   clientesRecurrentesMap,
+  comboRegaloFuerzaBruta,
+  comboRegalo,
+  productoEstrellaPorCiudad,
+  primerClienteUnico,
 };
