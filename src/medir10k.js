@@ -1,5 +1,6 @@
 const { generarVentas } = require("./generador");
 const a = require("./analitica");
+const { catalogo } = require("./catalogo");
 
 const ventas = generarVentas(10000);
 const pruebas = {
@@ -19,6 +20,16 @@ const pruebas = {
   clientesRecurrentes: () => a.clientesRecurrentes(ventas),
   totalCiudadCadena: () => a.totalCiudadCadena(ventas, "Cali"),
   totalCiudadUnaPasada: () => a.totalCiudadUnaPasada(ventas, "Cali"),
+  clientesRecurrentesSet: () => a.clientesRecurrentesSet(ventas),
+  comprasPorCliente: () => a.comprasPorCliente(ventas),
+  clientesRecurrentesMap: () => a.clientesRecurrentesMap(ventas),
+  comboRegaloFuerzaBruta: () => a.comboRegaloFuerzaBruta(catalogo, 87000),
+  comboRegalo: () => a.comboRegalo(catalogo, 87000),
+  productoEstrellaPorCiudad: () => a.productoEstrellaPorCiudad(ventas),
+  primerClienteUnico: () => a.primerClienteUnico(ventas),
+  mejorSemanaBruta: () => a.mejorSemanaBruta(ventas.map((v) => a.valorVenta(v)), 7),
+  mejorSemana: () => a.mejorSemana(ventas.map((v) => a.valorVenta(v)), 7),
+  parMasCercano: () => a.parMasCercano(catalogo, 100000),
 };
 
 const filas = [];

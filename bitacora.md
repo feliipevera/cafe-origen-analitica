@@ -424,3 +424,26 @@ Resultado: Filtros de papel x100 y Origen Huila 1 kg con 97000
 | mejorSemanaBruta | O(n por k) | O(1) | un ciclo de ventanas y dentro otro que suma k dias |
 | mejorSemana | O(n) | O(1) | un ciclo que suma k dias una vez y otro que recorre el resto sumando uno y restando otro por paso |
 | parMasCercano | O(n log n) | O(n) | ordenar cuesta O(n log n) y los punteros recorren el arreglo una sola vez en O(n) y como n log n es mayor domina el ordenamiento y la copia del catalogo usa O(n) de espacio |
+
+
+## Reto 12: Cierre de la semana
+
+### Lo que construi en cada MiniReto
+1 Primer tueste: repositorio datos.js con las 12 ventas diccionario de datos y casos borde
+2 Los numeros del dia: indicadores con ciclos total unidades venta mayor ticket promedio y ventas por ciudad
+3 Del ciclo al metodo: versiones con map filter y reduce agrupaciones por ciudad y producto y ranking top 3
+4 Analitica v0.1: reporte por consola y depuracion de los dos errores
+5 Cuanto cuesta cada reporte: generador de ventas y contador de operaciones
+6 El reporte que se volvio lento: clientesRecurrentes medido con tiempos reales y diagnosticado como O(n al cuadrado)
+7 Tiempo memoria y cadenas: comparacion de cadena de metodos contra una pasada y complejidad espacial
+8 Analitica v0.2: RENDIMIENTO.md con clasificacion proyeccion riesgos y plan de optimizacion
+9 Clientes recurrentes en tiempo lineal: versiones con Set y Map
+10 Combos de regalo y frecuencias: comboRegalo productoEstrellaPorCiudad y primerClienteUnico
+11 La mejor racha y el presupuesto exacto: mejorSemana y parMasCercano
+12 Analitica v1.0: reporte final integrado comparacion v0.1 contra v1.0 y documentacion
+
+### Estrategia de resolucion de cada optimizacion
+- Reto 7: reducir recorridos y arreglos intermedios cambiando la cadena de cuatro metodos por un solo ciclo y asi el espacio pasa de O(n) a O(1)
+- Reto 9: guardar lo ya visto en un Set y un Map para consultarlo en tiempo constante en vez de buscarlo otra vez y asi el tiempo pasa de O(n al cuadrado) a O(n)
+- Reto 10: guardar en un Map los precios ya vistos para buscar el complemento (valor menos precio) y contar frecuencias con un Map
+- Reto 11: ventana deslizante que suma el dia que entra y resta el que sale y dos punteros sobre un arreglo ordenado
