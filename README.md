@@ -3,7 +3,7 @@
 ## Descripcion
 Motor en JavaScript que analiza el historial de ventas de Cafe Origen y muestra un reporte completo por consola
 
-## Como ejecutarlo
+## interesados: puedes ejecutarlo 
 1 Instalar Node.js
 2 Clonar el repositorio y entrar a la carpeta
 
